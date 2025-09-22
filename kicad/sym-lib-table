@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MCU_RaspberryPi_RP2350")(type "KiCad")(uri "/home/akhe/development/RP2050-minimal/RP-006440-DD-2-RP2350A Minimal Board Kicad archive/MCU_RaspberryPi_RP2350.kicad_sym")(options "")(descr ""))
+)

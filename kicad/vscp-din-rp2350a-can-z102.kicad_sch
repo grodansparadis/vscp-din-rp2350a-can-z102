@@ -1,0 +1,156 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "a1545928-1195-40b9-b3c4-78f837012afb")
+	(paper "A4")
+	(title_block
+		(title "vscp-din-esp32-can-z102")
+		(rev "B")
+		(company "Grodans Paradis AB")
+	)
+	(lib_symbols)
+	(text "VSCP Wireless CAN4VSCP interface"
+		(exclude_from_sim no)
+		(at 179.07 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "17d8df89-c44c-4058-982e-906fe5c24c4f")
+	)
+	(sheet
+		(at 34.29 27.94)
+		(size 40.64 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "879e5093-6ca8-462d-aa4c-4c37767f75b8")
+		(property "Sheetname" "RP2350A"
+			(at 34.29 27.2284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rp2350a.kicad_sch"
+			(at 34.29 42.4946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vscp-din-rp2350a-can-z102"
+				(path "/a1545928-1195-40b9-b3c4-78f837012afb"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 34.29 76.2)
+		(size 40.64 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "c3a7e536-b5e5-4bb8-94b8-627c341c0f58")
+		(property "Sheetname" "Misc"
+			(at 34.29 75.4884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "misc.kicad_sch"
+			(at 34.29 92.0246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vscp-din-rp2350a-can-z102"
+				(path "/a1545928-1195-40b9-b3c4-78f837012afb"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 34.29 50.8)
+		(size 40.64 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "deec4134-10bd-4dca-9af8-87dc68c4384f")
+		(property "Sheetname" "CAN"
+			(at 34.29 50.0884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "page3.kicad_sch"
+			(at 34.29 66.6246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vscp-din-rp2350a-can-z102"
+				(path "/a1545928-1195-40b9-b3c4-78f837012afb"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
