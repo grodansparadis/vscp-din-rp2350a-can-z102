@@ -1,13 +1,8 @@
-# vscp-din-wireless-esp32-can-z102
+# vscp-din-rp2350a-can-z102
 
 This board has secure wireless wifi and Bluetooth BLE functionality for a remote **CAN4VSCP** bus.
 
-![](images/schema-rev-b.png)
-
-![](images/front_flat_rev_b.png)
-
-![](images/bottom_flat_rev_b.png)
-
+THIS IS WORK IN PROGRESS!
 
 Part of the [VSCP Project](https://www.vscp.org).
 

@@ -53,3 +53,8 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+build
+kicad/vscp-din-rp2350a-can-z102-backups
+vscp-din-rp2350a-can-z102
+him-card/him-card-backups
