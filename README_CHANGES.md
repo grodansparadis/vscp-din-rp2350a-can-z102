@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: link to the documentation at the top of the README
 - Fixed link (e977418)
 - Updated ignore-file (0fb4220)
 - Inital checkin (0f6934f)
