@@ -51,11 +51,12 @@
 #include <vscp.h>
 #include <vscp-firmware-helper.h>
 
-#include <esp32cangw.h>
+#include "esp32cangw.h"
+#include "main.h"
 #include "mqtt.h"
 
 // Global stuff
-//extern node_persistent_config_t g_persistent; // main
+extern node_persistent_config_t g_persistent; // main
 // extern transport_t g_tr_tcpsrv[CONFIG_APP_MAX_TCP_CONNECTIONS]; // tcpsrv
 
 static const char *TAG = "MQTT";
@@ -106,11 +107,11 @@ extern const uint8_t mqtt_eclipse_io_pem_end[] asm("_binary_mqtt_eclipse_io_pem_
 static int
 mqtt_topic_subst(char *newTopic, size_t len, const char *pTopic, const vscpEvent *pev)
 {
-  int rv;
+  //int rv;
   char workbuf[48];
 
-  ESP_PARAM_CHECK(newTopic);
-  ESP_PARAM_CHECK(pTopic);
+  // ESP_PARAM_CHECK(newTopic);
+  // ESP_PARAM_CHECK(pTopic);
 
   /*
     {{node}}        - Node name
@@ -145,7 +146,7 @@ mqtt_topic_subst(char *newTopic, size_t len, const char *pTopic, const vscpEvent
   //printf("newtopic=%s\n", newTopic);
   //fflush(stdout);
 
-  char *saveTopic = (char *)ESP_CALLOC(1,len);
+  char *saveTopic = (char *)calloc(len,1);
   if (NULL == saveTopic) {
     return VSCP_ERROR_MEMORY;
   }
@@ -155,9 +156,9 @@ mqtt_topic_subst(char *newTopic, size_t len, const char *pTopic, const vscpEvent
   strncpy(saveTopic, newTopic, MIN(strlen(newTopic), len));
 
   // GUID
-  uint8_t GUID[16];
-  vscp_espnow_get_node_guid(GUID);
-  vscp_fwhlp_writeGuidToString(workbuf, GUID);
+  // uint8_t GUID[16];
+  // vscp_espnow_get_node_guid(GUID);
+  vscp_fwhlp_writeGuidToString(workbuf, g_persistent.guid);
   vscp_fwhlp_strsubst(newTopic, len, saveTopic, "{{guid}}", workbuf);
   strcpy(saveTopic, newTopic);
 
@@ -200,7 +201,7 @@ mqtt_topic_subst(char *newTopic, size_t len, const char *pTopic, const vscpEvent
     // strcpy(saveTopic, newTopic);
   }
 
-  ESP_FREE(saveTopic);
+  free(saveTopic);
 
   return VSCP_ERROR_SUCCESS;
 }
@@ -234,7 +235,7 @@ mqtt_send_vscp_event(const char *topic, const vscpEvent *pev)
   }
 
   // We publish VSCP event on JSON form
-  char *pbuf = ESP_MALLOC(MQTT_SUBST_BUF_LEN);
+  char *pbuf = malloc(MQTT_SUBST_BUF_LEN);
   if (NULL == pbuf) {
     ESP_LOGE(TAG, "Unable to allocate JSON buffer for conversion");
     return VSCP_ERROR_MEMORY;
@@ -324,7 +325,7 @@ mqtt_send_vscp_event(const char *topic, const vscpEvent *pev)
   // vscp_fwhlp_strsubst(newTopic, sizeof(newTopic), saveTopic, "{{sindex}}", workbuf);
   // strcpy(saveTopic, newTopic);
 
-  char *newTopic = ESP_CALLOC(1,MQTT_SUBST_BUF_LEN);
+  char *newTopic = calloc(MQTT_SUBST_BUF_LEN,1);
   if (NULL == newTopic) {
     ESP_LOGE(TAG, "Unable to allocate memory.");
     ESP_FREE(pbuf);
@@ -374,7 +375,7 @@ int
 mqtt_log(const char *msg)
 {
   char *pbuf = msg;
-  ESP_PARAM_CHECK(msg);
+  //ESP_PARAM_CHECK(msg);
 
   // Noting to do if no message
   if (!strlen(msg)) {
@@ -383,7 +384,7 @@ mqtt_log(const char *msg)
 
   if (strlen(g_persistent.mqttPubLog)) {
 
-    char *newTopic = ESP_CALLOC(1,MQTT_SUBST_BUF_LEN);
+    char *newTopic = calloc(MQTT_SUBST_BUF_LEN,1);
     if (NULL == newTopic) {
       ESP_LOGE(TAG, "Unable to allocate memory.");
       ESP_FREE(pbuf);
